@@ -21,7 +21,13 @@ The project includes several folders, all of which will be explained on their ow
 |[Scenes](Scenes)|Contains all scenes|
 |[Scripts](Scripts)|Contains all scripts|
 
+# Development
 
+To develop follow this page: [Development](Development)
+
+# Run
+
+To run use this page: [How to run](HowToRun)
 
 
 
