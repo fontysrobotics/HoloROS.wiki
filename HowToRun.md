@@ -18,4 +18,24 @@ If you don't want to build the entire project over and over again, you can use h
 
 ## ROS
 
-If you want to connect to ROS you need to set the ip address of the ROS machine in the RosConnection file. For the HoloLensToROS scene you need to run three things. RosCore, turtlesim_node and rosbridge_websocket.launch. For the UR5 you need to run 3 as well. The demo.launch in ur3_ros_assignment, rosbridge_websocket.launch and ur_moving/ur_getter.launch. 
+If you want to connect to ROS you need to set the ip address of the ROS machine in the RosConnection file. For the HoloLensToROS scene you need to run three things. 
+* roscore
+* rosrun turtlesim turtlesim_node
+* roslaunch rosbridge_server rosbridge_websocket.launch
+
+For the UR5 scene it depends on if you're running a sim or connecting to a real arm. When connecting to a simulation the linux machine and the HoloLens should be on the same network, where they can reach each other, so they can connect. When connecting to a real arm, the linux machine should be connected to the real arm in a network, and to the hololens. If possible, in one network all together, if not possible, the linux machine should be connected to both networks, one with the arm and one with the HoloLens. You need to do some network configuration then so that the linux machine will properly route everything. 
+
+Simulation:
+* roslaunch ur3_ros_assignment demo.launch
+* roslaunch rosbridge_webserver rosbridge_websocket.launch
+* roslaunch ur_moving ur_getter.launch
+
+Real (The X is the ur type you want to use, so 3 or 5 or 10):
+* roslaunch ur_modern_driver urXX_bringup.launch robot_ip:=ROBOT_IP_ADDRESS
+* roslaunch urX_moveit_config ur5_moveit_planning_executing.launch
+* roslaunch urX_moveit_config moveit_rviz.launch config:=true
+* roslaunch rosbridge_webserver rosbridge_websocket.launch
+* roslaunch ur_moving ur_getter.launch
+
+
+the demo.launch in ur3_ros_assignment, rosbridge_websocket.launch and ur_moving/ur_getter.launch. 
