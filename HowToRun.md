@@ -23,7 +23,11 @@ If you want to connect to ROS you need to set the ip address of the ROS machine 
 * rosrun turtlesim turtlesim_node
 * roslaunch rosbridge_server rosbridge_websocket.launch
 
-For the UR5 scene it depends on if you're running a sim or connecting to a real arm. When connecting to a simulation the linux machine and the HoloLens should be on the same network, where they can reach each other, so they can connect. When connecting to a real arm, the linux machine should be connected to the real arm in a network, and to the hololens. If possible, in one network all together, if not possible, the linux machine should be connected to both networks, one with the arm and one with the HoloLens. You need to do some network configuration then so that the linux machine will properly route everything. 
+For the UR5 scene it depends on if you're running a sim or connecting to a real arm. 
+
+When connecting to a simulation the linux machine and the HoloLens should be on the same network, where they can reach each other, so they can connect. When connecting to a real arm, the linux machine should be connected to the real arm in a network, and to the hololens. If possible, in one network all together, if not possible, the linux machine should be connected to both networks, one with the arm and one with the HoloLens. You need to do some network configuration then so that the linux machine will properly route everything. 
+
+To run everything, start a new terminal for every command, or use the terminator linux app. When running everything, make sure you're in the correct catkin workspace with these packages installed, built it by running *catkin_make* (possible twice if it doesn't build correctly) and have run *source devel/setup.bash*. 
 
 Simulation:
 * roslaunch ur3_ros_assignment demo.launch
