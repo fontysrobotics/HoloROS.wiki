@@ -22,6 +22,11 @@ Another package made to use with this is ur_moving, which provides packages for 
 
 ur_moving: [https://github.com/fontysrobotics/ur_moving](https://github.com/fontysrobotics/ur_moving)
 
+Run this is in the same folder as the ur_assignment folder:
+```
+git clone https://github.com/fontysrobotics/ur_moving
+```
+
 The last package to install is turtlesim. This is used for the HoloLensToROS scene. 
 
 turtlesim: [http://wiki.ros.org/turtlesim](http://wiki.ros.org/turtlesim)
